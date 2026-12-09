@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+# Local upload storage (dev). Production uses S3/R2 or a mounted volume.
+/uploads

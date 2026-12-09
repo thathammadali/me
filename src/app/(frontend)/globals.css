@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sweep: #e3e6e8; /* studio backdrop: render Blender scenes against this exact value */
+  --color-ink: #11151a;
+  --color-graphite: #59616a;
+  --color-signal: #0f766e;
+  --color-hair: rgb(17 21 26 / 0.16);
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-sweep);
+  color: var(--color-ink);
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+.plate {
+  border: 1px solid var(--color-hair);
+  background: rgb(227 230 232 / 0.68);
+  backdrop-filter: blur(6px);
+  padding: 1rem 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+html.has-brush-cursor,
+html.has-brush-cursor * {
+  cursor: none !important;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-studio {
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.prose-studio > * + * {
+  margin-top: 1rem;
+}
+
+.prose-studio h2,
+.prose-studio h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 2rem;
+}
+
+.prose-studio h2 {
+  font-size: 1.5rem;
+}
+
+.prose-studio h3 {
+  font-size: 1.125rem;
+}
+
+.prose-studio ul,
+.prose-studio ol {
+  padding-left: 1.25rem;
+}
+
+.prose-studio ul {
+  list-style: disc;
+}
+
+.prose-studio ol {
+  list-style: decimal;
+}
+
+.prose-studio a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.prose-studio blockquote {
+  border-left: 2px solid var(--color-hair);
+  padding-left: 1rem;
+  color: var(--color-graphite);
+}

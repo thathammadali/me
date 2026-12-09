@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="extrude" x1="10" y1="10" x2="52" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+    <radialGradient id="washBlue" cx="0.78" cy="0.22" r="0.65">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="washAmber" cx="0.2" cy="0.82" r="0.58">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- High-contrast studio ink badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#11151a" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#washBlue)" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#washAmber)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="13.25" stroke="#e3e6e8" stroke-opacity="0.16" stroke-width="1.5" />
+
+  <!-- Optically centered 3D extruded H monogram -->
+  <g transform="translate(-2, 0)">
+    <!-- Left pillar top extrusion -->
+    <polygon points="14,19 20,13 30,13 24,19" fill="url(#extrude)" />
+    <!-- Left pillar upper right depth -->
+    <polygon points="24,19 30,13 30,27 24,33" fill="#0f766e" />
+    <!-- Left pillar lower right depth (inner arch) -->
+    <polygon points="24,39 30,39 30,45 24,51" fill="#0d5e58" />
+    <!-- Crossbar top extrusion -->
+    <polygon points="24,30 30,24 44,24 38,30" fill="url(#extrude)" />
+    <!-- Right pillar top extrusion -->
+    <polygon points="38,19 44,13 54,13 48,19" fill="url(#extrude)" />
+    <!-- Right pillar right depth -->
+    <polygon points="48,19 54,13 54,45 48,51" fill="#0f766e" />
+
+    <!-- Crisp foreground H -->
+    <path
+      d="M14 19 H24 V30 H38 V19 H48 V51 H38 V39 H24 V51 H14 Z"
+      fill="#f1f5f9"
+    />
+  </g>
+
+  <!-- Warm amber pigment dot -->
+  <circle cx="53" cy="11.5" r="3.4" fill="#f59e0b" />
+</svg>
