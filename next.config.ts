@@ -28,7 +28,6 @@ if (process.env.S3_PUBLIC_URL) {
 
 const config: NextConfig = {
   reactStrictMode: true,
-  output: "standalone",
   images: {
     formats: ["image/avif", "image/webp"],
     localPatterns: [{ pathname: "/api/media/file/**" }, { pathname: "/images/**" }],
