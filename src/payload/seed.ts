@@ -41,19 +41,7 @@ async function run() {
     typeof site.portrait === "object" && site.portrait ? site.portrait.id : typeof site.portrait === "number" ? site.portrait : null;
 
   if (existingPortraitId) {
-    await payload.update({
-      collection: "media",
-      id: existingPortraitId,
-      data: { alt: "Portrait of Hammad Ali" },
-      file: {
-        data: portraitData,
-        mimetype: "image/jpeg",
-        name: "hammad-ali-portrait-hq.jpg",
-        size: portraitData.length,
-      },
-      context: { disableRevalidate: true },
-    });
-    console.log("Portrait updated in place with high-res file, media id:", existingPortraitId);
+    console.log("Site.portrait already linked, skipping portrait upload.");
   } else {
     const media = await payload.create({
       collection: "media",

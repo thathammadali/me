@@ -14,6 +14,7 @@ import { Projects } from "./payload/collections/Projects";
 import { Home, Now, Site } from "./payload/globals";
 import { optimizeModelTask } from "./payload/jobs/optimizeModel";
 import { syncCalendarTask } from "./payload/jobs/syncCalendar";
+import { migrations } from "./migrations";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const useS3 = Boolean(process.env.S3_BUCKET);
@@ -33,9 +34,9 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URI || "" },
-    // Dev pushes schema changes automatically. For production, create migrations with
-    // `npm run migrate:create` and apply them with `npm run migrate` before starting.
+    // Dev pushes schema changes automatically. Production applies `src/migrations` via `npm run migrate` (or on startup).
     push: process.env.NODE_ENV !== "production",
+    prodMigrations: migrations,
   }),
   sharp,
   upload: { limits: { fileSize: 100 * 1024 * 1024 } }, // Source GLBs can be large; optimised output is budgeted.
