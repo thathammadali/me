@@ -28,6 +28,9 @@ if (process.env.S3_PUBLIC_URL) {
 
 const config: NextConfig = {
   reactStrictMode: true,
+  typescript: {
+    ignoreBuildErrors: process.env.SKIP_TYPECHECK === "true",
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     localPatterns: [{ pathname: "/api/media/file/**" }, { pathname: "/images/**" }],

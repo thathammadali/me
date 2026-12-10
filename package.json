@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
-    "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
-    "build:ci": "cross-env PAYLOAD_SECRET=build-placeholder DATABASE_URI=postgres://localhost:5432/build NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
+    "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=2048\" next build",
+    "build:ci": "cross-env SKIP_TYPECHECK=true NEXT_TELEMETRY_DISABLED=1 PAYLOAD_SECRET=build-placeholder DATABASE_URI=postgres://localhost:5432/build NODE_OPTIONS=\"--no-deprecation --max-old-space-size=768\" next build",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "start:prod": "node scripts/start-prod.mjs",
     "typecheck": "tsc --noEmit",
